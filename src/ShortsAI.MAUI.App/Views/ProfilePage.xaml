@@ -1,0 +1,39 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:vm="clr-namespace:ShortsAI.MAUI.App.ViewModels"
+             xmlns:controls="clr-namespace:ShortsAI.MAUI.App.Controls"
+             x:Class="ShortsAI.MAUI.App.Views.ProfilePage"
+             Title="Me"
+             BackgroundColor="{StaticResource AppBackground}"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.BindingContext>
+        <vm:ProfileViewModel/>
+    </ContentPage.BindingContext>
+
+    <CollectionView ItemsSource="{Binding ContentItems}"
+                    SelectionMode="None"
+                    BackgroundColor="Black">
+        <CollectionView.Header>
+            <controls:ProfileHeaderView/>
+        </CollectionView.Header>
+        <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical"
+                             Span="3"
+                             HorizontalItemSpacing="1"
+                             VerticalItemSpacing="1"/>
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Image BackgroundColor="{Binding Color}"
+                       Aspect="AspectFill"
+                       HeightRequest="160"/>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <BoxView HeightRequest="50"
+                    Color="Transparent"/>
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>

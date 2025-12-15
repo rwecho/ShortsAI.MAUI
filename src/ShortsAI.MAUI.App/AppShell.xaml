@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ShortsAI.MAUI.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ShortsAI.MAUI.App"
+    xmlns:views="clr-namespace:ShortsAI.MAUI.App.Views"
+    xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+    xmlns:fa="clr-namespace:MauiIcons.FontAwesome;assembly=MauiIcons.FontAwesome"
+    Title="ShortsAI.MAUI.App">
+
+    <TabBar>
+        <Tab Title="首页"
+             Icon="{mi:Material Icon=Home}">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}"
+                          Route="HomePage"/>
+        </Tab>
+        <Tab Title="工具"
+             Icon="{mi:Material Icon=Build}">
+            <ShellContent ContentTemplate="{DataTemplate views:ToolsPage}"
+                          Route="ToolsPage"/>
+        </Tab>
+        <Tab
+            Icon="{mi:Material Icon=AddBox}">
+            <!-- Placeholder for Add button, usually handled specially -->
+            <ShellContent ContentTemplate="{DataTemplate views:CreationMenuPage}"
+                          Route="CreationMenuPage"/>
+        </Tab>
+        <Tab Title="发现"
+             Icon="{mi:Material Icon=Explore}">
+            <ShellContent ContentTemplate="{DataTemplate views:DiscoverPage}"
+                          Route="DiscoverPage"/>
+        </Tab>
+        <Tab Title="我"
+             Icon="{mi:Material Icon=Person}">
+            <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}"
+                          Route="ProfilePage"/>
+        </Tab>
+    </TabBar>
+
+</Shell>

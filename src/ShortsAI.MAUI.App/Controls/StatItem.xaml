@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShortsAI.MAUI.App.Controls.StatItem"
+             x:Name="this">
+    <VerticalStackLayout Spacing="2"
+                         HorizontalOptions="Center">
+        <Label Text="{Binding Value, Source={x:Reference this}}"
+               TextColor="{StaticResource TextPrimary}"
+               FontAttributes="Bold"
+               FontSize="16"
+               HorizontalOptions="Center"/>
+        <Label Text="{Binding Label, Source={x:Reference this}}"
+               TextColor="{StaticResource TextSecondary}"
+               FontSize="12"
+               HorizontalOptions="Center"/>
+    </VerticalStackLayout>
+</ContentView>

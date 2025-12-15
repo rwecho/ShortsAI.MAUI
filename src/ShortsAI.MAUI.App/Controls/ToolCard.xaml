@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             x:Class="ShortsAI.MAUI.App.Controls.ToolCard"
+             x:Name="this">
+    <Border StrokeShape="RoundRectangle 15"
+            BackgroundColor="{StaticResource Surface}"
+            StrokeThickness="0"
+            Padding="15">
+        <VerticalStackLayout Spacing="10">
+            <Border StrokeShape="RoundRectangle 10"
+                    BackgroundColor="{Binding IconBgColor, Source={x:Reference this}}"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    HorizontalOptions="Start"
+                    StrokeThickness="0">
+                <Image Source="{Binding Icon, Source={x:Reference this}, Converter={mi:IconConverter}}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       Scale="0.6">
+                    <Image.Behaviors>
+                        <mi:IconBehavior IconColor="{Binding IconColor, Source={x:Reference this}}"/>
+                    </Image.Behaviors>
+                </Image>
+            </Border>
+            <Label Text="{Binding Title, Source={x:Reference this}}"
+                   TextColor="{StaticResource TextPrimary}"
+                   FontAttributes="Bold"/>
+            <Label Text="{Binding Subtitle, Source={x:Reference this}}"
+                   TextColor="{StaticResource TextTertiary}"
+                   FontSize="10"/>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>
