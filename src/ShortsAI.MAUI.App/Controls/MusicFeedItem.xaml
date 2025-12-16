@@ -1,0 +1,123 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ShortsAI.MAUI.App.Controls"
+             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:converters="clr-namespace:ShortsAI.MAUI.App.Converters"
+             x:Class="ShortsAI.MAUI.App.Controls.MusicFeedItem"
+             BackgroundColor="{StaticResource AppBackground}">
+    <ContentView.Resources>
+        <converters:MaterialIconConverter x:Key="MaterialIconConverter"/>
+    </ContentView.Resources>
+    <Grid>
+        <!-- Background Blur -->
+        <Image Source="{Binding CoverImageUrl}"
+               Aspect="AspectFill"
+               Opacity="0.3"/>
+        <BoxView Color="{StaticResource AppBackground}"
+                 Opacity="0.8"/>
+
+        <!-- Main Content -->
+        <VerticalStackLayout VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="30">
+
+            <!-- Disc / Cover -->
+            <Border StrokeShape="RoundRectangle 150"
+                    StrokeThickness="0"
+                    HeightRequest="260"
+                    WidthRequest="260"
+                    BackgroundColor="{StaticResource Gray900}">
+                <Grid>
+                    <Image Source="{Binding CoverImageUrl}"
+                           Aspect="AspectFill"
+                           Margin="40"/>
+                    <Border StrokeShape="RoundRectangle 150"
+                            StrokeThickness="15"
+                            Stroke="{StaticResource Gray950}"
+                            BackgroundColor="Transparent"/>
+                    <Border StrokeShape="RoundRectangle 20"
+                            StrokeThickness="0"
+                            HeightRequest="40"
+                            WidthRequest="40"
+                            BackgroundColor="{StaticResource Gray950}"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Waveform (Fake) -->
+            <HorizontalStackLayout Spacing="4"
+                                   HorizontalOptions="Center"
+                                   HeightRequest="40">
+                <BoxView Color="{StaticResource AccentGreen}"
+                         WidthRequest="4"
+                         HeightRequest="20"
+                         CornerRadius="2"/>
+                <BoxView Color="{StaticResource AccentGreen}"
+                         WidthRequest="4"
+                         HeightRequest="30"
+                         CornerRadius="2"/>
+                <BoxView Color="{StaticResource AccentGreen}"
+                         WidthRequest="4"
+                         HeightRequest="15"
+                         CornerRadius="2"/>
+                <BoxView Color="{StaticResource AccentGreen}"
+                         WidthRequest="4"
+                         HeightRequest="35"
+                         CornerRadius="2"/>
+                <BoxView Color="{StaticResource AccentGreen}"
+                         WidthRequest="4"
+                         HeightRequest="25"
+                         CornerRadius="2"/>
+                <BoxView Color="{StaticResource AccentGreen}"
+                         WidthRequest="4"
+                         HeightRequest="10"
+                         CornerRadius="2"/>
+                <BoxView Color="{StaticResource AccentGreen}"
+                         WidthRequest="4"
+                         HeightRequest="30"
+                         CornerRadius="2"/>
+            </HorizontalStackLayout>
+
+            <!-- Play Button -->
+            <Border StrokeShape="RoundRectangle 25"
+                    BackgroundColor="{StaticResource Gray600}"
+                    StrokeThickness="0"
+                    Padding="20,10"
+                    HorizontalOptions="Center">
+                <HorizontalStackLayout Spacing="10">
+                    <Image Source="{Binding Source={x:Static mi:MaterialIcons.PlayArrow}, Converter={StaticResource MaterialIconConverter}, ConverterParameter='White'}"
+                           Scale="1.0"/>
+                    <Label Text="试听中 3s"
+                           TextColor="White"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"/>
+                </HorizontalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <!-- Top Nav Bar -->
+        <controls:TopNavBar VerticalOptions="Start"
+                            Margin="0,40,0,0"/>
+
+        <!-- Interaction Sidebar -->
+        <controls:InteractionSidebar VerticalOptions="End"
+                                     HorizontalOptions="End"
+                                     Margin="0,0,0,10"
+                                     Likes="{Binding Likes}"
+                                     Comments="{Binding Comments}"
+                                     Shares="{Binding Shares}"
+                                     Avatar="{Binding AuthorAvatar}"
+                                     IsLiked="{Binding IsLiked}"
+                                     IsBookmarked="{Binding IsBookmarked}"/>
+
+        <!-- Info Overlay -->
+        <controls:VideoInfoOverlay VerticalOptions="End"
+                                   HorizontalOptions="Start"
+                                   Margin="0,0,0,10"
+                                   AuthorHandle="{Binding AuthorHandle}"
+                                   Description="{Binding Description}"
+                                   MusicName="{Binding MusicName}"/>
+    </Grid>
+</ContentView>

@@ -6,13 +6,13 @@
              x:Class="ShortsAI.MAUI.App.Controls.VideoFeedItem">
     <Grid>
         <!-- Background Video/Image -->
-        <media:MediaElement Source="{Binding .}"
+        <media:MediaElement Source="{Binding ContentUrl}"
                             ShouldAutoPlay="True"
                             ShouldShowPlaybackControls="False"
                             IsLooping="True"
                             Aspect="AspectFill"
                             BackgroundColor="{StaticResource AppBackground}"/>
-		
+
 
         <!-- Gradient Overlay for text readability -->
         <BoxView VerticalOptions="End"
@@ -35,11 +35,20 @@
         <!-- Interaction Sidebar -->
         <controls:InteractionSidebar VerticalOptions="End"
                                      HorizontalOptions="End"
-                                     Margin="0,0,0,10"/>
+                                     Margin="0,0,0,10"
+                                     Likes="{Binding Likes}"
+                                     Comments="{Binding Comments}"
+                                     Shares="{Binding Shares}"
+                                     Avatar="{Binding AuthorAvatar}"
+                                     IsLiked="{Binding IsLiked}"
+                                     IsBookmarked="{Binding IsBookmarked}"/>
 
         <!-- Video Info -->
         <controls:VideoInfoOverlay VerticalOptions="End"
                                    HorizontalOptions="Start"
-                                   Margin="0,0,0,10"/>
+                                   Margin="0,0,0,10"
+                                   AuthorHandle="{Binding AuthorHandle}"
+                                   Description="{Binding Description}"
+                                   MusicName="{Binding MusicName}"/>
     </Grid>
 </ContentView>

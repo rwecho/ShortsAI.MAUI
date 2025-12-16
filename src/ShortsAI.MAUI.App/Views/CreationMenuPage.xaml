@@ -2,127 +2,127 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
              x:Class="ShortsAI.MAUI.App.Views.CreationMenuPage"
-             BackgroundColor="Black"
+             BackgroundColor="{StaticResource AppBackground}"
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False">
 
-    <Grid>
-        <!-- Close Button -->
-        <ImageButton VerticalOptions="Start"
-                HorizontalOptions="End"
-                Margin="20,40,20,0"
-                     HeightRequest="40"
-                WidthRequest="40"
-                CornerRadius="20"
-                     BackgroundColor="#333"
-                     Clicked="OnCloseClicked">
-            <ImageButton.Source>
-                <mi:MaterialIcon Icon="Close"
-                        Color="White"/>
-            </ImageButton.Source>
-        </ImageButton>
+        <Grid>
+                <!-- Close Button -->
+                <ImageButton VerticalOptions="Start"
+                             HorizontalOptions="End"
+                             Margin="20,40,20,0"
+                             HeightRequest="40"
+                             WidthRequest="40"
+                             CornerRadius="20"
+                             BackgroundColor="{StaticResource Gray600}"
+                             Clicked="OnCloseClicked">
+                        <ImageButton.Source>
+                                <mi:MaterialIcon Icon="Close"
+                                                 Color="White"/>
+                        </ImageButton.Source>
+                </ImageButton>
 
-        <VerticalStackLayout VerticalOptions="Center"
-                Spacing="50">
-            <Label Text="开始创作"
-                    TextColor="White"
-                    FontSize="24"
-                    FontAttributes="Bold"
-                    HorizontalOptions="Center"/>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     Spacing="50">
+                        <Label Text="开始创作"
+                               TextColor="{StaticResource TextPrimary}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
 
-            <Grid ColumnDefinitions="*,*,*"
-                    Padding="20"
-                    ColumnSpacing="10">
-                <!-- AI Gen -->
-                <VerticalStackLayout Grid.Column="0"
-                        Spacing="10">
-                    <Border StrokeShape="RoundRectangle 40"
-                            HeightRequest="80"
-                            WidthRequest="80"
-                            StrokeThickness="0">
-                        <Border.Background>
-                            <LinearGradientBrush EndPoint="1,1">
-                                <GradientStop Color="#9C27B0"
-                                        Offset="0.1"/>
-                                <GradientStop Color="#673AB7"
-                                        Offset="1.0"/>
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <Image Source="{mi:Material Icon=AutoAwesome, Color=White}"
-                                VerticalOptions="Center"
-                                HorizontalOptions="Center"
-                                Scale="1.5"/>
-                    </Border>
-                    <Label Text="AI 生成"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HorizontalOptions="Center"/>
-                    <Label Text="文字生视频"
-                            TextColor="Gray"
-                            FontSize="12"
-                            HorizontalOptions="Center"/>
+                        <Grid ColumnDefinitions="*,*,*"
+                              Padding="20"
+                              ColumnSpacing="10">
+                                <!-- AI Gen -->
+                                <VerticalStackLayout Grid.Column="0"
+                                                     Spacing="10">
+                                        <Border StrokeShape="RoundRectangle 40"
+                                                HeightRequest="80"
+                                                WidthRequest="80"
+                                                StrokeThickness="0">
+                                                <Border.Background>
+                                                        <LinearGradientBrush EndPoint="1,1">
+                                                                <GradientStop Color="{StaticResource AccentPurple}"
+                                                                              Offset="0.1"/>
+                                                                <GradientStop Color="{StaticResource Primary}"
+                                                                              Offset="1.0"/>
+                                                        </LinearGradientBrush>
+                                                </Border.Background>
+                                                <Image Source="{mi:Material Icon=AutoAwesome, Color=White}"
+                                                       VerticalOptions="Center"
+                                                       HorizontalOptions="Center"
+                                                       Scale="1.5"/>
+                                        </Border>
+                                        <Label Text="AI 生成"
+                                               TextColor="{StaticResource TextPrimary}"
+                                               FontAttributes="Bold"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="文字生视频"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12"
+                                               HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+
+                                <!-- Upload -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="10">
+                                        <Border StrokeShape="RoundRectangle 40"
+                                                HeightRequest="80"
+                                                WidthRequest="80"
+                                                StrokeThickness="0">
+                                                <Border.Background>
+                                                        <LinearGradientBrush EndPoint="1,1">
+                                                                <GradientStop Color="{StaticResource AccentBlue}"
+                                                                              Offset="0.1"/>
+                                                                <GradientStop Color="{StaticResource AccentGreen}"
+                                                                              Offset="1.0"/>
+                                                        </LinearGradientBrush>
+                                                </Border.Background>
+                                                <Image Source="{mi:Material Icon=CloudUpload, Color=White}"
+                                                       VerticalOptions="Center"
+                                                       HorizontalOptions="Center"
+                                                       Scale="1.5"/>
+                                        </Border>
+                                        <Label Text="上传素材"
+                                               TextColor="{StaticResource TextPrimary}"
+                                               FontAttributes="Bold"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="分享赚收益"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12"
+                                               HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+
+                                <!-- Request -->
+                                <VerticalStackLayout Grid.Column="2"
+                                                     Spacing="10">
+                                        <Border StrokeShape="RoundRectangle 40"
+                                                HeightRequest="80"
+                                                WidthRequest="80"
+                                                StrokeThickness="0">
+                                                <Border.Background>
+                                                        <LinearGradientBrush EndPoint="1,1">
+                                                                <GradientStop Color="{StaticResource AccentGreen}"
+                                                                              Offset="0.1"/>
+                                                                <GradientStop Color="{StaticResource AccentYellow}"
+                                                                              Offset="1.0"/>
+                                                        </LinearGradientBrush>
+                                                </Border.Background>
+                                                <Image Source="{mi:Material Icon=Send, Color=White}"
+                                                       VerticalOptions="Center"
+                                                       HorizontalOptions="Center"
+                                                       Scale="1.5"/>
+                                        </Border>
+                                        <Label Text="求素材"
+                                               TextColor="{StaticResource TextPrimary}"
+                                               FontAttributes="Bold"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="发布心愿单"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12"
+                                               HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                        </Grid>
                 </VerticalStackLayout>
-
-                <!-- Upload -->
-                <VerticalStackLayout Grid.Column="1"
-                        Spacing="10">
-                    <Border StrokeShape="RoundRectangle 40"
-                            HeightRequest="80"
-                            WidthRequest="80"
-                            StrokeThickness="0">
-                        <Border.Background>
-                            <LinearGradientBrush EndPoint="1,1">
-                                <GradientStop Color="#00BCD4"
-                                        Offset="0.1"/>
-                                <GradientStop Color="#009688"
-                                        Offset="1.0"/>
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <Image Source="{mi:Material Icon=CloudUpload, Color=White}"
-                                VerticalOptions="Center"
-                                HorizontalOptions="Center"
-                                Scale="1.5"/>
-                    </Border>
-                    <Label Text="上传素材"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HorizontalOptions="Center"/>
-                    <Label Text="分享赚收益"
-                            TextColor="Gray"
-                            FontSize="12"
-                            HorizontalOptions="Center"/>
-                </VerticalStackLayout>
-
-                <!-- Request -->
-                <VerticalStackLayout Grid.Column="2"
-                        Spacing="10">
-                    <Border StrokeShape="RoundRectangle 40"
-                            HeightRequest="80"
-                            WidthRequest="80"
-                            StrokeThickness="0">
-                        <Border.Background>
-                            <LinearGradientBrush EndPoint="1,1">
-                                <GradientStop Color="#8BC34A"
-                                        Offset="0.1"/>
-                                <GradientStop Color="#4CAF50"
-                                        Offset="1.0"/>
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <Image Source="{mi:Material Icon=Send, Color=White}"
-                                VerticalOptions="Center"
-                                HorizontalOptions="Center"
-                                Scale="1.5"/>
-                    </Border>
-                    <Label Text="求素材"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HorizontalOptions="Center"/>
-                    <Label Text="发布心愿单"
-                            TextColor="Gray"
-                            FontSize="12"
-                            HorizontalOptions="Center"/>
-                </VerticalStackLayout>
-            </Grid>
-        </VerticalStackLayout>
-    </Grid>
+        </Grid>
 </ContentPage>

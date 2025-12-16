@@ -2,7 +2,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
-             x:Class="ShortsAI.MAUI.App.Controls.InteractionSidebar">
+             xmlns:converters="clr-namespace:ShortsAI.MAUI.App.Converters"
+             x:Class="ShortsAI.MAUI.App.Controls.InteractionSidebar"
+             x:Name="this">
+    <ContentView.Resources>
+        <converters:MaterialIconConverter x:Key="MaterialIconConverter"/>
+    </ContentView.Resources>
     <VerticalStackLayout Spacing="20"
                          HorizontalOptions="End"
                          VerticalOptions="End"
@@ -19,9 +24,9 @@
                     StrokeThickness="1"
                     HeightRequest="48"
                     WidthRequest="48">
-                <Image Source="avatar_placeholder.png"
+                <Image Source="{Binding Avatar, Source={x:Reference this}}"
                        Aspect="AspectFill"
-                       BackgroundColor="Gray"/>
+                       BackgroundColor="{StaticResource Gray400}"/>
             </Border>
             <Frame BackgroundColor="{StaticResource AccentRed}"
                    Padding="0"
@@ -51,7 +56,7 @@
                    HorizontalOptions="Center">
                 <Image.Source>
                     <mi:MaterialIcon Icon="Favorite"
-                                     Color="White"/>
+                                     Color="{Binding IsLiked, Source={x:Reference this}, Converter={toolkit:BoolToObjectConverter TrueObject={StaticResource AccentRed}, FalseObject=White}}"/>
                 </Image.Source>
                 <Image.Shadow>
                     <Shadow Brush="Black"
@@ -60,7 +65,7 @@
                             Radius="2"/>
                 </Image.Shadow>
             </Image>
-            <Label Text="12.5w"
+            <Label Text="{Binding Likes, Source={x:Reference this}}"
                    TextColor="White"
                    FontSize="12"
                    HorizontalOptions="Center"
@@ -85,7 +90,7 @@
                    HorizontalOptions="Center">
                 <Image.Source>
                     <mi:MaterialIcon Icon="Bookmark"
-                                     Color="White"/>
+                                     Color="{Binding IsBookmarked, Source={x:Reference this}, Converter={toolkit:BoolToObjectConverter TrueObject={StaticResource AccentYellow}, FalseObject=White}}"/>
                 </Image.Source>
                 <Image.Shadow>
                     <Shadow Brush="Black"
@@ -162,7 +167,7 @@
                             Radius="2"/>
                 </Image.Shadow>
             </Image>
-            <Label Text="5.1w"
+            <Label Text="{Binding Shares, Source={x:Reference this}}"
                    TextColor="White"
                    FontSize="12"
                    HorizontalOptions="Center"
@@ -188,7 +193,7 @@
                 <toolkit:TouchBehavior PressedOpacity="0.6"
                                        PressedScale="0.8"/>
             </Border.Behaviors>
-            <Image Source="disc_placeholder.png"
+            <Image Source="{Binding Source={x:Static mi:MaterialIcons.Album}, Converter={StaticResource MaterialIconConverter}, ConverterParameter='White'}"
                    Aspect="AspectFill"/>
         </Border>
     </VerticalStackLayout>

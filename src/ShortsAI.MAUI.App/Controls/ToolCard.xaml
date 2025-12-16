@@ -2,8 +2,12 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:converters="clr-namespace:ShortsAI.MAUI.App.Converters"
              x:Class="ShortsAI.MAUI.App.Controls.ToolCard"
              x:Name="this">
+    <ContentView.Resources>
+        <converters:MaterialIconMultiConverter x:Key="MaterialIconMultiConverter"/>
+    </ContentView.Resources>
     <Border StrokeShape="RoundRectangle 15"
             BackgroundColor="{StaticResource Surface}"
             StrokeThickness="0"
@@ -15,13 +19,17 @@
                     HeightRequest="40"
                     HorizontalOptions="Start"
                     StrokeThickness="0">
-                <Image Source="{Binding Icon, Source={x:Reference this}, Converter={mi:IconConverter}}"
-                       VerticalOptions="Center"
+                <Image VerticalOptions="Center"
                        HorizontalOptions="Center"
                        Scale="0.6">
-                    <Image.Behaviors>
-                        <mi:IconBehavior IconColor="{Binding IconColor, Source={x:Reference this}}"/>
-                    </Image.Behaviors>
+                    <Image.Source>
+                        <MultiBinding Converter="{StaticResource MaterialIconMultiConverter}">
+                            <Binding Path="Icon"
+                                    Source="{x:Reference this}"/>
+                            <Binding Path="IconColor"
+                                    Source="{x:Reference this}"/>
+                        </MultiBinding>
+                    </Image.Source>
                 </Image>
             </Border>
             <Label Text="{Binding Title, Source={x:Reference this}}"

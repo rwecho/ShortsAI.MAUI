@@ -46,9 +46,9 @@
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0"
                                          EndPoint="1,1">
-                        <GradientStop Color="#7B1FA2"
+                        <GradientStop Color="{StaticResource AccentPurple}"
                                       Offset="0.0"/>
-                        <GradientStop Color="#9C27B0"
+                        <GradientStop Color="{StaticResource Primary}"
                                       Offset="1.0"/>
                     </LinearGradientBrush>
                 </Border.Background>
@@ -66,7 +66,7 @@
                                    VerticalOptions="Center"/>
                         </HorizontalStackLayout>
                         <Label Text="输入描述，自动生成分镜脚本与素材建议"
-                               TextColor="#DDD"
+                               TextColor="{StaticResource Gray200}"
                                FontSize="12"/>
                     </VerticalStackLayout>
                 </Grid>
