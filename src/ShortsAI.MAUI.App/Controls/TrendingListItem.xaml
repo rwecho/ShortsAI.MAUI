@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
              x:Class="ShortsAI.MAUI.App.Controls.TrendingListItem"
              x:Name="this">
-    <VerticalStackLayout>
-        <Grid ColumnDefinitions="40, *, Auto"
-              Padding="15,12">
-            <Label Text="{Binding Rank, Source={x:Reference this}}"
-                   TextColor="{Binding RankColor, Source={x:Reference this}}"
-                   FontSize="18"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center"/>
-            <VerticalStackLayout Grid.Column="1"
-                                 Spacing="5">
-                <HorizontalStackLayout Spacing="8">
-                    <Label Text="{Binding Title, Source={x:Reference this}}"
-                           TextColor="White"
-                           FontSize="15"
-                           FontAttributes="Bold"/>
-                    <Border BackgroundColor="#331010"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"
-                            Padding="4,0"
-                            VerticalOptions="Center"
-                            IsVisible="{Binding IsNew, Source={x:Reference this}}">
-                        <Label Text="NEW"
-                               TextColor="#FF5252"
-                               FontSize="9"/>
-                    </Border>
-                </HorizontalStackLayout>
-                <HorizontalStackLayout Spacing="10">
-                    <Border BackgroundColor="{Binding TagColor, Source={x:Reference this}}"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"
-                            Padding="4,0">
-                        <Label Text="{Binding Tag, Source={x:Reference this}}"
-                               TextColor="#888"
-                               FontSize="10"/>
-                    </Border>
-                    <Label Text="{Binding Stats, Source={x:Reference this}}"
-                           TextColor="#666"
-                           FontSize="11"/>
-                </HorizontalStackLayout>
-            </VerticalStackLayout>
-            <Image Grid.Column="2"
-                   Source="{mi:Material Icon=ChevronRight, Color=#666}"
-                   VerticalOptions="Center"/>
-        </Grid>
-        <BoxView HeightRequest="1"
-                 Color="#222"
-                 Margin="15,0"/>
-    </VerticalStackLayout>
+  <VerticalStackLayout>
+    <Grid ColumnDefinitions="40, *, Auto"
+          Padding="15,12">
+      <Label Text="{Binding Rank, Source={x:Reference this}}"
+             TextColor="{Binding RankColor, Source={x:Reference this}}"
+             FontSize="18"
+             FontAttributes="Bold"
+             HorizontalOptions="Center"
+             VerticalOptions="Center"/>
+      <VerticalStackLayout Grid.Column="1"
+                           Spacing="5">
+        <HorizontalStackLayout Spacing="8">
+          <Label Text="{Binding Title, Source={x:Reference this}}"
+                 TextColor="White"
+                 FontSize="15"
+                 FontAttributes="Bold"/>
+          <Border BackgroundColor="#331010"
+                  StrokeThickness="0"
+                  StrokeShape="RoundRectangle 4"
+                  Padding="4,0"
+                  VerticalOptions="Center"
+                  IsVisible="{Binding IsNew, Source={x:Reference this}}">
+            <Label Text="NEW"
+                   TextColor="#FF5252"
+                   FontSize="9"/>
+          </Border>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Spacing="10">
+          <Border BackgroundColor="{Binding TagColor, Source={x:Reference this}}"
+                  StrokeThickness="0"
+                  StrokeShape="RoundRectangle 4"
+                  Padding="4,0">
+            <Label Text="{Binding Tag, Source={x:Reference this}}"
+                   TextColor="#888"
+                   FontSize="10"/>
+          </Border>
+          <Label Text="{Binding Stats, Source={x:Reference this}}"
+                 TextColor="#666"
+                 FontSize="11"/>
+        </HorizontalStackLayout>
+      </VerticalStackLayout>
+      <Image Grid.Column="2"
+             mi:MauiIcon.Value="{mi:Material Icon=ChevronRight, IconColor={StaticResource TextSecondary}}"
+             VerticalOptions="Center"/>
+    </Grid>
+    <BoxView HeightRequest="1"
+             Color="#222"
+             Margin="15,0"/>
+  </VerticalStackLayout>
 </ContentView>

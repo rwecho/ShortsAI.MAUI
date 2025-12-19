@@ -1,6 +1,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
              xmlns:vm="clr-namespace:ShortsAI.MAUI.App.ViewModels"
              xmlns:controls="clr-namespace:ShortsAI.MAUI.App.Controls"
              x:Class="ShortsAI.MAUI.App.Views.ToolsPage"
@@ -8,129 +8,130 @@
              BackgroundColor="{StaticResource AppBackground}"
              Shell.NavBarIsVisible="False">
 
-    <ContentPage.BindingContext>
-        <vm:ToolsViewModel/>
-    </ContentPage.BindingContext>
+  <ContentPage.BindingContext>
+    <vm:ToolsViewModel/>
+  </ContentPage.BindingContext>
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20"
-                             Spacing="25">
+  <ScrollView>
+    <VerticalStackLayout Padding="20"
+                         Spacing="25">
 
-            <!-- Header -->
-            <Grid ColumnDefinitions="*, Auto">
-                <VerticalStackLayout Spacing="5">
-                    <Label Text="创作工具箱"
-                           TextColor="{StaticResource TextPrimary}"
-                           FontSize="24"
-                           FontAttributes="Bold"/>
-                    <Label Text="提升视频剪辑与创作效率"
-                           TextColor="{StaticResource TextSecondary}"
-                           FontSize="12"/>
-                </VerticalStackLayout>
-                <ImageButton Grid.Column="1"
-                             VerticalOptions="Start"
-                             HeightRequest="40"
-                             WidthRequest="40">
-                    <ImageButton.Source>
-                        <mi:MaterialIcon Icon="Settings"
-                                         Color="{StaticResource TextSecondary}"
-                                         IconSize="24"/>
-                    </ImageButton.Source>
-                </ImageButton>
-            </Grid>
-
-            <!-- AI Banner -->
-            <Border StrokeShape="RoundRectangle 15"
-                    StrokeThickness="0"
-                    HeightRequest="120">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0"
-                                         EndPoint="1,1">
-                        <GradientStop Color="{StaticResource AccentPurple}"
-                                      Offset="0.0"/>
-                        <GradientStop Color="{StaticResource Primary}"
-                                      Offset="1.0"/>
-                    </LinearGradientBrush>
-                </Border.Background>
-                <Grid ColumnDefinitions="*, Auto"
-                      Padding="20">
-                    <VerticalStackLayout VerticalOptions="Center"
-                                         Spacing="8">
-                        <HorizontalStackLayout Spacing="8">
-                            <Image Source="{mi:Material Icon=AutoAwesome, Color=White}"
-                                   VerticalOptions="Center"/>
-                            <Label Text="AI 灵感生成器"
-                                   TextColor="{StaticResource TextPrimary}"
-                                   FontSize="18"
-                                   FontAttributes="Bold"
-                                   VerticalOptions="Center"/>
-                        </HorizontalStackLayout>
-                        <Label Text="输入描述，自动生成分镜脚本与素材建议"
-                               TextColor="{StaticResource Gray200}"
-                               FontSize="12"/>
-                    </VerticalStackLayout>
-                </Grid>
-            </Border>
-
-            <!-- Post Processing Section -->
-            <VerticalStackLayout Spacing="15">
-                <Label Text="后期处理"
-                       TextColor="{StaticResource TextSecondary}"
-                       FontSize="14"
-                       FontAttributes="Bold"/>
-
-                <CollectionView ItemsSource="{Binding PostProcessingTools}"
-                                HeightRequest="180"
-                                SelectionMode="None">
-                    <CollectionView.ItemsLayout>
-                        <GridItemsLayout Orientation="Vertical"
-                                         Span="2"
-                                         VerticalItemSpacing="15"
-                                         HorizontalItemSpacing="15"/>
-                    </CollectionView.ItemsLayout>
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <controls:ToolCard Title="{Binding Title}"
-                                               Subtitle="{Binding Subtitle}"
-                                               Icon="{Binding Icon}"
-                                               IconColor="{Binding IconColor}"
-                                               IconBgColor="{Binding IconBgColor}"/>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </VerticalStackLayout>
-
-            <!-- Content Operations Section -->
-            <VerticalStackLayout Spacing="15">
-                <Label Text="内容运营"
-                       TextColor="{StaticResource TextSecondary}"
-                       FontSize="14"
-                       FontAttributes="Bold"/>
-
-                <CollectionView ItemsSource="{Binding ContentOperationTools}"
-                                HeightRequest="90"
-                                SelectionMode="None">
-                    <CollectionView.ItemsLayout>
-                        <GridItemsLayout Orientation="Vertical"
-                                         Span="2"
-                                         VerticalItemSpacing="15"
-                                         HorizontalItemSpacing="15"/>
-                    </CollectionView.ItemsLayout>
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <controls:ToolCard Title="{Binding Title}"
-                                               Subtitle="{Binding Subtitle}"
-                                               Icon="{Binding Icon}"
-                                               IconColor="{Binding IconColor}"
-                                               IconBgColor="{Binding IconBgColor}"/>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </VerticalStackLayout>
-
-            <!-- Bottom Spacer -->
-            <BoxView HeightRequest="50"
-                     Color="Transparent"/>
+      <!-- Header -->
+      <Grid ColumnDefinitions="*, Auto">
+        <VerticalStackLayout Spacing="5">
+          <Label Text="创作工具箱"
+                 TextColor="{StaticResource TextPrimary}"
+                 FontSize="24"
+                 FontAttributes="Bold"/>
+          <Label Text="提升视频剪辑与创作效率"
+                 TextColor="{StaticResource TextSecondary}"
+                 FontSize="12"/>
         </VerticalStackLayout>
-    </ScrollView>
+        <ImageButton Grid.Column="1"
+                     VerticalOptions="Start"
+                     HeightRequest="40"
+                     WidthRequest="40">
+          <ImageButton.Source>
+            <FontImageSource FontFamily="MauiIconsMaterial"
+                             Glyph="{mi:Material Icon=Settings}"
+                             Color="{StaticResource TextSecondary}"
+                             Size="24"/>
+          </ImageButton.Source>
+        </ImageButton>
+      </Grid>
+
+      <!-- AI Banner -->
+      <Border StrokeShape="RoundRectangle 15"
+              StrokeThickness="0"
+              HeightRequest="120">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0"
+                               EndPoint="1,1">
+            <GradientStop Color="{StaticResource AccentPurple}"
+                          Offset="0.0"/>
+            <GradientStop Color="{StaticResource Primary}"
+                          Offset="1.0"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <Grid ColumnDefinitions="*, Auto"
+              Padding="20">
+          <VerticalStackLayout VerticalOptions="Center"
+                               Spacing="8">
+            <HorizontalStackLayout Spacing="8">
+              <Image Source="{mi:Material Icon=AutoAwesome}"
+                     VerticalOptions="Center"/>
+              <Label Text="AI 灵感生成器"
+                     TextColor="{StaticResource TextPrimary}"
+                     FontSize="18"
+                     FontAttributes="Bold"
+                     VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <Label Text="输入描述，自动生成分镜脚本与素材建议"
+                   TextColor="{StaticResource Gray200}"
+                   FontSize="12"/>
+          </VerticalStackLayout>
+        </Grid>
+      </Border>
+
+      <!-- Post Processing Section -->
+      <VerticalStackLayout Spacing="15">
+        <Label Text="后期处理"
+               TextColor="{StaticResource TextSecondary}"
+               FontSize="14"
+               FontAttributes="Bold"/>
+
+        <CollectionView ItemsSource="{Binding PostProcessingTools}"
+                        HeightRequest="180"
+                        SelectionMode="None">
+          <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical"
+                             Span="2"
+                             VerticalItemSpacing="15"
+                             HorizontalItemSpacing="15"/>
+          </CollectionView.ItemsLayout>
+          <CollectionView.ItemTemplate>
+            <DataTemplate>
+              <controls:ToolCard Title="{Binding Title}"
+                                 Subtitle="{Binding Subtitle}"
+                                 Icon="{Binding Icon}"
+                                 IconColor="{Binding IconColor}"
+                                 IconBgColor="{Binding IconBgColor}"/>
+            </DataTemplate>
+          </CollectionView.ItemTemplate>
+        </CollectionView>
+      </VerticalStackLayout>
+
+      <!-- Content Operations Section -->
+      <VerticalStackLayout Spacing="15">
+        <Label Text="内容运营"
+               TextColor="{StaticResource TextSecondary}"
+               FontSize="14"
+               FontAttributes="Bold"/>
+
+        <CollectionView ItemsSource="{Binding ContentOperationTools}"
+                        HeightRequest="90"
+                        SelectionMode="None">
+          <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical"
+                             Span="2"
+                             VerticalItemSpacing="15"
+                             HorizontalItemSpacing="15"/>
+          </CollectionView.ItemsLayout>
+          <CollectionView.ItemTemplate>
+            <DataTemplate>
+              <controls:ToolCard Title="{Binding Title}"
+                                 Subtitle="{Binding Subtitle}"
+                                 Icon="{Binding Icon}"
+                                 IconColor="{Binding IconColor}"
+                                 IconBgColor="{Binding IconBgColor}"/>
+            </DataTemplate>
+          </CollectionView.ItemTemplate>
+        </CollectionView>
+      </VerticalStackLayout>
+
+      <!-- Bottom Spacer -->
+      <BoxView HeightRequest="50"
+               Color="Transparent"/>
+    </VerticalStackLayout>
+  </ScrollView>
 </ContentPage>

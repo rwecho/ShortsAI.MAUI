@@ -1,200 +1,193 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
-             xmlns:converters="clr-namespace:ShortsAI.MAUI.App.Converters"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
              x:Class="ShortsAI.MAUI.App.Controls.InteractionSidebar"
              x:Name="this">
-    <ContentView.Resources>
-        <converters:MaterialIconConverter x:Key="MaterialIconConverter"/>
-    </ContentView.Resources>
-    <VerticalStackLayout Spacing="20"
-                         HorizontalOptions="End"
-                         VerticalOptions="End"
-                         Padding="0,0,10,20">
-        <!-- Avatar -->
-        <Grid HeightRequest="50"
-              WidthRequest="50">
-            <Grid.Behaviors>
-                <toolkit:TouchBehavior PressedOpacity="0.6"
-                                       PressedScale="0.8"/>
-            </Grid.Behaviors>
-            <Border StrokeShape="RoundRectangle 25"
-                    Stroke="White"
-                    StrokeThickness="1"
-                    HeightRequest="48"
-                    WidthRequest="48">
-                <Image Source="{Binding Avatar, Source={x:Reference this}}"
-                       Aspect="AspectFill"
-                       BackgroundColor="{StaticResource Gray400}"/>
-            </Border>
-            <Frame BackgroundColor="{StaticResource AccentRed}"
-                   Padding="0"
-                   HeightRequest="18"
-                   WidthRequest="18"
-                   CornerRadius="9"
-                   HorizontalOptions="Center"
-                   VerticalOptions="End"
-                   TranslationY="9"
-                   BorderColor="Transparent">
-                <Label Text="+"
-                       TextColor="White"
-                       FontSize="12"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center"/>
-            </Frame>
-        </Grid>
 
-        <!-- Like -->
-        <VerticalStackLayout Spacing="2">
-            <VerticalStackLayout.Behaviors>
-                <toolkit:TouchBehavior PressedOpacity="0.6"
-                                       PressedScale="0.8"/>
-            </VerticalStackLayout.Behaviors>
-            <Image HeightRequest="35"
-                   WidthRequest="35"
-                   HorizontalOptions="Center">
-                <Image.Source>
-                    <mi:MaterialIcon Icon="Favorite"
-                                     Color="{Binding IsLiked, Source={x:Reference this}, Converter={toolkit:BoolToObjectConverter TrueObject={StaticResource AccentRed}, FalseObject=White}}"/>
-                </Image.Source>
-                <Image.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.3"
-                            Radius="2"/>
-                </Image.Shadow>
-            </Image>
-            <Label Text="{Binding Likes, Source={x:Reference this}}"
-                   TextColor="White"
-                   FontSize="12"
-                   HorizontalOptions="Center"
-                   FontAttributes="Bold">
-                <Label.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.5"
-                            Radius="2"/>
-                </Label.Shadow>
-            </Label>
-        </VerticalStackLayout>
+  <VerticalStackLayout Spacing="20"
+                       HorizontalOptions="End"
+                       VerticalOptions="End"
+                       Padding="0,0,10,20">
+    <!-- Avatar -->
+    <Grid HeightRequest="50"
+          WidthRequest="50">
+      <Grid.Behaviors>
+        <toolkit:TouchBehavior PressedOpacity="0.6"
+                               PressedScale="0.8"/>
+      </Grid.Behaviors>
+      <Border StrokeShape="RoundRectangle 25"
+              Stroke="White"
+              StrokeThickness="1"
+              HeightRequest="48"
+              WidthRequest="48">
+        <Image Source="{Binding Avatar, Source={x:Reference this}}"
+               Aspect="AspectFill"
+               BackgroundColor="{StaticResource Gray400}"/>
+      </Border>
+      <Border BackgroundColor="{StaticResource AccentRed}"
+              Padding="0"
+              HeightRequest="18"
+              WidthRequest="18"
+              HorizontalOptions="Center"
+              VerticalOptions="End"
+              TranslationY="9">
+        <Label Text="+"
+               TextColor="White"
+               FontSize="12"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"/>
+      </Border>
+    </Grid>
 
-        <!-- Bookmark -->
-        <VerticalStackLayout Spacing="2">
-            <VerticalStackLayout.Behaviors>
-                <toolkit:TouchBehavior PressedOpacity="0.6"
-                                       PressedScale="0.8"/>
-            </VerticalStackLayout.Behaviors>
-            <Image HeightRequest="35"
-                   WidthRequest="35"
-                   HorizontalOptions="Center">
-                <Image.Source>
-                    <mi:MaterialIcon Icon="Bookmark"
-                                     Color="{Binding IsBookmarked, Source={x:Reference this}, Converter={toolkit:BoolToObjectConverter TrueObject={StaticResource AccentYellow}, FalseObject=White}}"/>
-                </Image.Source>
-                <Image.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.3"
-                            Radius="2"/>
-                </Image.Shadow>
-            </Image>
-            <Label Text="收藏"
-                   TextColor="White"
-                   FontSize="12"
-                   HorizontalOptions="Center"
-                   FontAttributes="Bold">
-                <Label.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.5"
-                            Radius="2"/>
-                </Label.Shadow>
-            </Label>
-        </VerticalStackLayout>
+    <!-- Like -->
+    <VerticalStackLayout Spacing="2">
+      <VerticalStackLayout.Behaviors>
+        <toolkit:TouchBehavior PressedOpacity="0.6"
+                               PressedScale="0.8"/>
+      </VerticalStackLayout.Behaviors>
+      <Image HeightRequest="35"
+             WidthRequest="35"
+             HorizontalOptions="Center">
 
-        <!-- Download -->
-        <VerticalStackLayout Spacing="2">
-            <VerticalStackLayout.Behaviors>
-                <toolkit:TouchBehavior PressedOpacity="0.6"
-                                       PressedScale="0.8"/>
-            </VerticalStackLayout.Behaviors>
-            <Image HeightRequest="35"
-                   WidthRequest="35"
-                   HorizontalOptions="Center">
-                <Image.Source>
-                    <mi:MaterialIcon Icon="FileDownload"
-                                     Color="White"/>
-                </Image.Source>
-                <Image.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.3"
-                            Radius="2"/>
-                </Image.Shadow>
-            </Image>
-            <Label Text="下载"
-                   TextColor="White"
-                   FontSize="12"
-                   HorizontalOptions="Center"
-                   FontAttributes="Bold">
-                <Label.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.5"
-                            Radius="2"/>
-                </Label.Shadow>
-            </Label>
-        </VerticalStackLayout>
-
-        <!-- Share -->
-        <VerticalStackLayout Spacing="2">
-            <VerticalStackLayout.Behaviors>
-                <toolkit:TouchBehavior PressedOpacity="0.6"
-                                       PressedScale="0.8"/>
-            </VerticalStackLayout.Behaviors>
-            <Image HeightRequest="35"
-                   WidthRequest="35"
-                   HorizontalOptions="Center">
-                <Image.Source>
-                    <mi:MaterialIcon Icon="Reply"
-                                     Color="White"/>
-                </Image.Source>
-                <Image.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.3"
-                            Radius="2"/>
-                </Image.Shadow>
-            </Image>
-            <Label Text="{Binding Shares, Source={x:Reference this}}"
-                   TextColor="White"
-                   FontSize="12"
-                   HorizontalOptions="Center"
-                   FontAttributes="Bold">
-                <Label.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.5"
-                            Radius="2"/>
-                </Label.Shadow>
-            </Label>
-        </VerticalStackLayout>
-
-        <!-- Music Disc -->
-        <Border StrokeShape="RoundRectangle 25"
-                Stroke="{StaticResource SurfaceLight}"
-                StrokeThickness="8"
-                HeightRequest="50"
-                WidthRequest="50"
-                Margin="0,10,0,0"
-                BackgroundColor="{StaticResource SurfaceLight}">
-            <Border.Behaviors>
-                <toolkit:TouchBehavior PressedOpacity="0.6"
-                                       PressedScale="0.8"/>
-            </Border.Behaviors>
-            <Image Source="{Binding Source={x:Static mi:MaterialIcons.Album}, Converter={StaticResource MaterialIconConverter}, ConverterParameter='White'}"
-                   Aspect="AspectFill"/>
-        </Border>
+        <Image.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.3"
+                  Radius="2"/>
+        </Image.Shadow>
+      </Image>
+      <Label Text="{Binding Likes, Source={x:Reference this}}"
+             TextColor="White"
+             FontSize="12"
+             HorizontalOptions="Center"
+             FontAttributes="Bold">
+        <Label.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.5"
+                  Radius="2"/>
+        </Label.Shadow>
+      </Label>
     </VerticalStackLayout>
+
+    <!-- Bookmark -->
+    <VerticalStackLayout Spacing="2">
+      <VerticalStackLayout.Behaviors>
+        <toolkit:TouchBehavior PressedOpacity="0.6"
+                               PressedScale="0.8"/>
+      </VerticalStackLayout.Behaviors>
+      <Image HeightRequest="35"
+             WidthRequest="35"
+             HorizontalOptions="Center">
+        <Image.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.3"
+                  Radius="2"/>
+        </Image.Shadow>
+      </Image>
+      <Label Text="收藏"
+             TextColor="White"
+             FontSize="12"
+             HorizontalOptions="Center"
+             FontAttributes="Bold">
+        <Label.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.5"
+                  Radius="2"/>
+        </Label.Shadow>
+      </Label>
+    </VerticalStackLayout>
+
+    <!-- Download -->
+    <VerticalStackLayout Spacing="2">
+      <VerticalStackLayout.Behaviors>
+        <toolkit:TouchBehavior PressedOpacity="0.6"
+                               PressedScale="0.8"/>
+      </VerticalStackLayout.Behaviors>
+      <Image HeightRequest="35"
+             WidthRequest="35"
+             HorizontalOptions="Center">
+        <Image.Source>
+          <FontImageSource
+            FontFamily="MauiIconsMaterial"
+            Glyph="{mi:Material Icon=Download, IconColor={StaticResource TextPrimary}}"
+            Size="24"/>
+        </Image.Source>
+        <Image.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.3"
+                  Radius="2"/>
+        </Image.Shadow>
+      </Image>
+      <Label Text="下载"
+             TextColor="White"
+             FontSize="12"
+             HorizontalOptions="Center"
+             FontAttributes="Bold">
+        <Label.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.5"
+                  Radius="2"/>
+        </Label.Shadow>
+      </Label>
+    </VerticalStackLayout>
+
+    <!-- Share -->
+    <VerticalStackLayout Spacing="2">
+      <VerticalStackLayout.Behaviors>
+        <toolkit:TouchBehavior PressedOpacity="0.6"
+                               PressedScale="0.8"/>
+      </VerticalStackLayout.Behaviors>
+      <Image HeightRequest="35"
+             WidthRequest="35"
+             HorizontalOptions="Center">
+        <Image.Source>
+          <FontImageSource
+            FontFamily="MauiIconsMaterial"
+            Glyph="{mi:Material Icon=Reply, IconColor={StaticResource TextPrimary}}"
+            Size="24"/>
+        </Image.Source>
+        <Image.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.3"
+                  Radius="2"/>
+        </Image.Shadow>
+      </Image>
+      <Label Text="{Binding Shares, Source={x:Reference this}}"
+             TextColor="White"
+             FontSize="12"
+             HorizontalOptions="Center"
+             FontAttributes="Bold">
+        <Label.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.5"
+                  Radius="2"/>
+        </Label.Shadow>
+      </Label>
+    </VerticalStackLayout>
+
+    <!-- Music Disc -->
+    <Border StrokeShape="RoundRectangle 25"
+            Stroke="{StaticResource SurfaceLight}"
+            StrokeThickness="8"
+            HeightRequest="50"
+            WidthRequest="50"
+            Margin="0,10,0,0"
+            BackgroundColor="{StaticResource SurfaceLight}">
+      <Border.Behaviors>
+        <toolkit:TouchBehavior PressedOpacity="0.6"
+                               PressedScale="0.8"/>
+      </Border.Behaviors>
+      <mi:MauiIcon Icon="Album"
+                   IconColor="{StaticResource TextPrimary}"
+                   Scale="0.6"/>
+    </Border>
+  </VerticalStackLayout>
 </ContentView>

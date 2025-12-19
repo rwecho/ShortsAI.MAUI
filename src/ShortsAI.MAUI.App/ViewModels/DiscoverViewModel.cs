@@ -34,20 +34,20 @@ public partial class DiscoverViewModel : ObservableObject
 
 public class CategoryItem
 {
-    public string Title { get; set; }
-    public string Count { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Count { get; set; } = string.Empty;
     public MaterialIcons Icon { get; set; }
-    public Color Color { get; set; }
-    public Color DarkColor { get; set; }
+    public Color Color { get; set; } = Colors.Transparent;
+    public Color DarkColor { get; set; } = Colors.Transparent;
 }
 
 public class TrendingItem
 {
-    public string Rank { get; set; }
-    public Color RankColor { get; set; }
-    public string Title { get; set; }
-    public string Tag { get; set; }
-    public Color TagColor { get; set; }
-    public string Stats { get; set; }
+    public string Rank { get; set; } = string.Empty;
+    public Color RankColor { get; set; } = Colors.Transparent;
+    public string Title { get; set; } = string.Empty;
+    public string Tag { get; set; } = string.Empty;
+    public Color TagColor { get; set; } = Colors.Transparent;
+    public string Stats { get; set; } = string.Empty;
     public bool IsNew { get; set; }
 }

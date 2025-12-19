@@ -6,13 +6,13 @@ namespace ShortsAI.MAUI.App.ViewModels;
 public partial class ProfileViewModel : ObservableObject
 {
     [ObservableProperty]
-    private UserProfile profile;
+    private UserProfile profile = new();
 
     [ObservableProperty]
-    private UserStats stats;
+    private UserStats stats = new();
 
     [ObservableProperty]
-    private ObservableCollection<UserContent> contentItems;
+    private ObservableCollection<UserContent> contentItems = new();
 
     public ProfileViewModel()
     {
@@ -46,21 +46,21 @@ public partial class ProfileViewModel : ObservableObject
 
 public class UserProfile
 {
-    public string Name { get; set; }
-    public string Id { get; set; }
-    public string Bio { get; set; }
-    public string Avatar { get; set; }
+    public string? Name { get; set; } = string.Empty;
+    public string Id { get; set; } = string.Empty;
+    public string Bio { get; set; } = string.Empty;
+    public string Avatar { get; set; } = string.Empty;
 }
 
 public class UserStats
 {
-    public string Likes { get; set; }
-    public string Following { get; set; }
-    public string Followers { get; set; }
-    public string Downloads { get; set; }
+    public string Likes { get; set; } = string.Empty;
+    public string Following { get; set; } = string.Empty;
+    public string Followers { get; set; } = string.Empty;
+    public string Downloads { get; set; } = string.Empty;
 }
 
 public class UserContent
 {
-    public Color Color { get; set; } // Using Color for placeholder
+    public Color Color { get; set; } = Colors.Transparent; // Using Color for placeholder
 }

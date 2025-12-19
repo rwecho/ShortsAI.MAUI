@@ -1,6 +1,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
              xmlns:vm="clr-namespace:ShortsAI.MAUI.App.ViewModels"
              xmlns:controls="clr-namespace:ShortsAI.MAUI.App.Controls"
              x:Class="ShortsAI.MAUI.App.Views.DiscoverPage"
@@ -8,152 +8,152 @@
              BackgroundColor="{StaticResource AppBackground}"
              Shell.NavBarIsVisible="False">
 
-    <ContentPage.BindingContext>
-        <vm:DiscoverViewModel/>
-    </ContentPage.BindingContext>
+  <ContentPage.BindingContext>
+    <vm:DiscoverViewModel/>
+  </ContentPage.BindingContext>
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20"
-                             Spacing="20">
+  <ScrollView>
+    <VerticalStackLayout Padding="20"
+                         Spacing="20">
 
-            <!-- Header -->
-            <Grid ColumnDefinitions="Auto, *"
-                  ColumnSpacing="15">
-                <Label Text="发现"
-                       TextColor="{StaticResource TextPrimary}"
-                       FontSize="28"
-                       FontAttributes="Bold"
-                       VerticalOptions="Center"/>
+      <!-- Header -->
+      <Grid ColumnDefinitions="Auto, *"
+            ColumnSpacing="15">
+        <Label Text="发现"
+               TextColor="{StaticResource TextPrimary}"
+               FontSize="28"
+               FontAttributes="Bold"
+               VerticalOptions="Center"/>
 
-                <!-- Search Bar -->
-                <Border Grid.Column="1"
-                        StrokeShape="RoundRectangle 20"
-                        BackgroundColor="{StaticResource Surface}"
-                        StrokeThickness="0"
-                        HeightRequest="40"
-                        VerticalOptions="Center">
-                    <Grid ColumnDefinitions="Auto, *"
-                          Padding="15,0">
-                        <Image Source="{mi:Material Icon=Search, Color={StaticResource TextTertiary}}"
-                               VerticalOptions="Center"
-                               Scale="0.8"/>
-                        <Label Grid.Column="1"
-                               Text="搜索全网素材..."
-                               TextColor="{StaticResource TextTertiary}"
-                               VerticalOptions="Center"
-                               Margin="10,0,0,0"
-                               FontSize="14"/>
-                    </Grid>
-                </Border>
-            </Grid>
+        <!-- Search Bar -->
+        <Border Grid.Column="1"
+                StrokeShape="RoundRectangle 20"
+                BackgroundColor="{StaticResource Surface}"
+                StrokeThickness="0"
+                HeightRequest="40"
+                VerticalOptions="Center">
+          <Grid ColumnDefinitions="Auto, *"
+                Padding="15,0">
+            <Image Source="{mi:Material Icon=Search, IconColor={StaticResource TextTertiary}}"
+                   VerticalOptions="Center"
+                   Scale="0.8"/>
+            <Label Grid.Column="1"
+                   Text="搜索全网素材..."
+                   TextColor="{StaticResource TextTertiary}"
+                   VerticalOptions="Center"
+                   Margin="10,0,0,0"
+                   FontSize="14"/>
+          </Grid>
+        </Border>
+      </Grid>
 
-            <!-- Categories Grid -->
-            <CollectionView ItemsSource="{Binding Categories}"
-                            HeightRequest="180"
-                            SelectionMode="None">
-                <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Vertical"
-                                     Span="2"
-                                     VerticalItemSpacing="15"
-                                     HorizontalItemSpacing="15"/>
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <controls:CategoryCard Title="{Binding Title}"
-                                               Count="{Binding Count}"
-                                               Icon="{Binding Icon}"
-                                               Color="{Binding Color}"
-                                               DarkColor="{Binding DarkColor}"/>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+      <!-- Categories Grid -->
+      <CollectionView ItemsSource="{Binding Categories}"
+                      HeightRequest="180"
+                      SelectionMode="None">
+        <CollectionView.ItemsLayout>
+          <GridItemsLayout Orientation="Vertical"
+                           Span="2"
+                           VerticalItemSpacing="15"
+                           HorizontalItemSpacing="15"/>
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+          <DataTemplate>
+            <controls:CategoryCard Title="{Binding Title}"
+                                   Count="{Binding Count}"
+                                   Icon="{Binding Icon}"
+                                   Color="{Binding Color}"
+                                   DarkColor="{Binding DarkColor}"/>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
 
-            <!-- Trending Header -->
-            <Grid ColumnDefinitions="Auto, *">
-                <HorizontalStackLayout Spacing="5"
-                                       VerticalOptions="Center">
-                    <Image Source="{mi:Material Icon=LocalFireDepartment, Color={StaticResource AccentRed}}"
-                           Scale="0.8"/>
-                    <Label Text="全网热点风向标"
-                           TextColor="{StaticResource TextPrimary}"
-                           FontAttributes="Bold"
-                           FontSize="16"
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
-                <Label Grid.Column="1"
-                       Text="更新于 10分钟前"
-                       TextColor="{StaticResource TextTertiary}"
-                       FontSize="12"
-                       HorizontalOptions="End"
-                       VerticalOptions="Center"/>
-            </Grid>
+      <!-- Trending Header -->
+      <Grid ColumnDefinitions="Auto, *">
+        <HorizontalStackLayout Spacing="5"
+                               VerticalOptions="Center">
+          <Image mi:MauiIcon.Value="{mi:Material Icon=LocalFireDepartment, IconColor={StaticResource AccentRed}}"
+                 Scale="0.8"/>
+          <Label Text="全网热点风向标"
+                 TextColor="{StaticResource TextPrimary}"
+                 FontAttributes="Bold"
+                 FontSize="16"
+                 VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+        <Label Grid.Column="1"
+               Text="更新于 10分钟前"
+               TextColor="{StaticResource TextTertiary}"
+               FontSize="12"
+               HorizontalOptions="End"
+               VerticalOptions="Center"/>
+      </Grid>
 
-            <!-- Platform Tabs -->
-            <ScrollView Orientation="Horizontal"
-                        HorizontalScrollBarVisibility="Never">
-                <HorizontalStackLayout Spacing="10">
-                    <Border StrokeShape="RoundRectangle 15"
-                            BackgroundColor="{StaticResource SurfaceLight}"
-                            StrokeThickness="0"
-                            Padding="15,8">
-                        <Label Text="抖音热榜"
-                               TextColor="{StaticResource TextPrimary}"
-                               FontSize="14"
-                               FontAttributes="Bold"/>
-                    </Border>
-                    <Border StrokeShape="RoundRectangle 15"
-                            BackgroundColor="Transparent"
-                            StrokeThickness="1"
-                            Stroke="{StaticResource Gray600}"
-                            Padding="15,8">
-                        <Label Text="小红书"
-                               TextColor="{StaticResource TextSecondary}"
-                               FontSize="14"/>
-                    </Border>
-                    <Border StrokeShape="RoundRectangle 15"
-                            BackgroundColor="Transparent"
-                            StrokeThickness="1"
-                            Stroke="{StaticResource Gray600}"
-                            Padding="15,8">
-                        <Label Text="TikTok"
-                               TextColor="{StaticResource TextSecondary}"
-                               FontSize="14"/>
-                    </Border>
-                    <Border StrokeShape="RoundRectangle 15"
-                            BackgroundColor="Transparent"
-                            StrokeThickness="1"
-                            Stroke="{StaticResource Gray600}"
-                            Padding="15,8">
-                        <Label Text="YouTube"
-                               TextColor="{StaticResource TextSecondary}"
-                               FontSize="14"/>
-                    </Border>
-                </HorizontalStackLayout>
-            </ScrollView>
+      <!-- Platform Tabs -->
+      <ScrollView Orientation="Horizontal"
+                  HorizontalScrollBarVisibility="Never">
+        <HorizontalStackLayout Spacing="10">
+          <Border StrokeShape="RoundRectangle 15"
+                  BackgroundColor="{StaticResource SurfaceLight}"
+                  StrokeThickness="0"
+                  Padding="15,8">
+            <Label Text="抖音热榜"
+                   TextColor="{StaticResource TextPrimary}"
+                   FontSize="14"
+                   FontAttributes="Bold"/>
+          </Border>
+          <Border StrokeShape="RoundRectangle 15"
+                  BackgroundColor="Transparent"
+                  StrokeThickness="1"
+                  Stroke="{StaticResource Gray600}"
+                  Padding="15,8">
+            <Label Text="小红书"
+                   TextColor="{StaticResource TextSecondary}"
+                   FontSize="14"/>
+          </Border>
+          <Border StrokeShape="RoundRectangle 15"
+                  BackgroundColor="Transparent"
+                  StrokeThickness="1"
+                  Stroke="{StaticResource Gray600}"
+                  Padding="15,8">
+            <Label Text="TikTok"
+                   TextColor="{StaticResource TextSecondary}"
+                   FontSize="14"/>
+          </Border>
+          <Border StrokeShape="RoundRectangle 15"
+                  BackgroundColor="Transparent"
+                  StrokeThickness="1"
+                  Stroke="{StaticResource Gray600}"
+                  Padding="15,8">
+            <Label Text="YouTube"
+                   TextColor="{StaticResource TextSecondary}"
+                   FontSize="14"/>
+          </Border>
+        </HorizontalStackLayout>
+      </ScrollView>
 
-            <!-- Trending List -->
-            <Border StrokeShape="RoundRectangle 15"
-                    BackgroundColor="{StaticResource Surface}"
-                    StrokeThickness="0"
-                    Padding="0,10">
-                <StackLayout BindableLayout.ItemsSource="{Binding TrendingItems}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate>
-                            <controls:TrendingListItem Rank="{Binding Rank}"
-                                                       RankColor="{Binding RankColor}"
-                                                       Title="{Binding Title}"
-                                                       Tag="{Binding Tag}"
-                                                       TagColor="{Binding TagColor}"
-                                                       Stats="{Binding Stats}"
-                                                       IsNew="{Binding IsNew}"/>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </StackLayout>
-            </Border>
+      <!-- Trending List -->
+      <Border StrokeShape="RoundRectangle 15"
+              BackgroundColor="{StaticResource Surface}"
+              StrokeThickness="0"
+              Padding="0,10">
+        <StackLayout BindableLayout.ItemsSource="{Binding TrendingItems}">
+          <BindableLayout.ItemTemplate>
+            <DataTemplate>
+              <controls:TrendingListItem Rank="{Binding Rank}"
+                                         RankColor="{Binding RankColor}"
+                                         Title="{Binding Title}"
+                                         Tag="{Binding Tag}"
+                                         TagColor="{Binding TagColor}"
+                                         Stats="{Binding Stats}"
+                                         IsNew="{Binding IsNew}"/>
+            </DataTemplate>
+          </BindableLayout.ItemTemplate>
+        </StackLayout>
+      </Border>
 
-            <!-- Bottom Spacer -->
-            <BoxView HeightRequest="50"
-                     Color="Transparent"/>
-        </VerticalStackLayout>
-    </ScrollView>
+      <!-- Bottom Spacer -->
+      <BoxView HeightRequest="50"
+               Color="Transparent"/>
+    </VerticalStackLayout>
+  </ScrollView>
 </ContentPage>

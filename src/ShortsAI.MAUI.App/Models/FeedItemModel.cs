@@ -10,35 +10,35 @@ public enum FeedContentType
 
 public class FeedItemModel
 {
-    public string Id { get; set; }
+    public string Id { get; set; } = string.Empty;
     public FeedContentType Type { get; set; }
 
     // Common Content
-    public string Title { get; set; }
-    public string Description { get; set; } // Used for Text content too
-    public string ContentUrl { get; set; } // VideoUrl or ImageUrl
-    public string CoverImageUrl { get; set; } // For Music/Video cover
+    public string Title { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty; // Used for Text content too
+    public string ContentUrl { get; set; } = string.Empty; // VideoUrl or ImageUrl
+    public string CoverImageUrl { get; set; } = string.Empty; // For Music/Video cover
 
     // Author Info
-    public string AuthorName { get; set; }
-    public string AuthorHandle { get; set; }
-    public string AuthorAvatar { get; set; }
+    public string AuthorName { get; set; } = string.Empty;
+    public string AuthorHandle { get; set; } = string.Empty;
+    public string AuthorAvatar { get; set; } = string.Empty;
 
     // Stats
-    public string Likes { get; set; }
-    public string Comments { get; set; }
-    public string Shares { get; set; }
+    public string Likes { get; set; } = string.Empty;
+    public string Comments { get; set; } = string.Empty;
+    public string Shares { get; set; } = string.Empty;
 
     // Music Info
-    public string MusicName { get; set; }
-    public string MusicAuthor { get; set; }
-    public string MusicCoverUrl { get; set; }
+    public string MusicName { get; set; } = string.Empty;
+    public string MusicAuthor { get; set; } = string.Empty;
+    public string MusicCoverUrl { get; set; } = string.Empty;
 
     // State
     public bool IsLiked { get; set; }
     public bool IsBookmarked { get; set; }
 
     // Specific for Text/Quote
-    public string Quote { get; set; }
-    public Color BackgroundColor { get; set; } // For Text posts
+    public string Quote { get; set; } = string.Empty;
+    public Color BackgroundColor { get; set; } = Colors.Transparent; // For Text posts
 }

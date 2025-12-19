@@ -2,40 +2,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShortsAI.MAUI.App.Controls.VideoInfoOverlay"
              x:Name="this">
-    <VerticalStackLayout Spacing="8"
-            VerticalOptions="End"
-            HorizontalOptions="Start"
-            Padding="15,0,80,20">
-        <Label Text="{Binding AuthorHandle, Source={x:Reference this}}"
-                TextColor="White"
-                FontSize="18"
-                FontAttributes="Bold">
-            <Label.Shadow>
-                <Shadow Brush="Black"
-                        Offset="1,1"
-                        Opacity="0.5"
-                        Radius="2"/>
-            </Label.Shadow>
-        </Label>
-        <Label Text="{Binding Description, Source={x:Reference this}}"
-                TextColor="White"
-                FontSize="15"
-                LineBreakMode="WordWrap">
-            <Label.Shadow>
-                <Shadow Brush="Black"
-                        Offset="1,1"
-                        Opacity="0.5"
-                        Radius="2"/>
-            </Label.Shadow>
-        </Label>
+  <VerticalStackLayout Spacing="8"
+                       VerticalOptions="End"
+                       HorizontalOptions="Start"
+                       Padding="15,0,80,20">
+    <Label Text="{Binding AuthorHandle, Source={x:Reference this}}"
+           TextColor="White"
+           FontSize="18"
+           FontAttributes="Bold">
+      <Label.Shadow>
+        <Shadow Brush="Black"
+                Offset="1,1"
+                Opacity="0.5"
+                Radius="2"/>
+      </Label.Shadow>
+    </Label>
+    <Label Text="{Binding Description, Source={x:Reference this}}"
+           TextColor="White"
+           FontSize="15"
+           LineBreakMode="WordWrap">
+      <Label.Shadow>
+        <Shadow Brush="Black"
+                Offset="1,1"
+                Opacity="0.5"
+                Radius="2"/>
+      </Label.Shadow>
+    </Label>
 
-        <!-- Music Ticker Placeholder -->
-        <HorizontalStackLayout Spacing="5">
-            <Label Text="♫"
-                    TextColor="White"/>
-            <Label Text="{Binding MusicName, Source={x:Reference this}}"
-                    TextColor="White"
-                    FontSize="14"/>
-        </HorizontalStackLayout>
-    </VerticalStackLayout>
+    <!-- Music Ticker Placeholder -->
+    <HorizontalStackLayout Spacing="5">
+      <Label Text="♫"
+             TextColor="White"/>
+      <Label Text="{Binding MusicName, Source={x:Reference this}}"
+             TextColor="White"
+             FontSize="14"/>
+    </HorizontalStackLayout>
+  </VerticalStackLayout>
 </ContentView>

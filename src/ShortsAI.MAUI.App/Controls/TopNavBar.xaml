@@ -1,80 +1,84 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
              x:Class="ShortsAI.MAUI.App.Controls.TopNavBar">
-    <Grid ColumnDefinitions="Auto, *, Auto"
-            Padding="15,10"
-            BackgroundColor="Transparent">
-        <!-- Left: Live/Activity -->
-        <ImageButton HeightRequest="24"
-                WidthRequest="24"
-                HorizontalOptions="Start"
-                VerticalOptions="Center">
-            <ImageButton.Source>
-                <mi:MaterialIcon Icon="Bolt"
-                        Color="White"/>
-            </ImageButton.Source>
-            <ImageButton.Shadow>
-                <Shadow Brush="Black"
-                        Offset="1,1"
-                        Opacity="0.5"
-                        Radius="2"/>
-            </ImageButton.Shadow>
-        </ImageButton>
+  <Grid ColumnDefinitions="Auto, *, Auto"
+        Padding="15,10"
+        BackgroundColor="Transparent">
+    <!-- Left: Live/Activity -->
+    <ImageButton HeightRequest="24"
+                 WidthRequest="24"
+                 HorizontalOptions="Start"
+                 VerticalOptions="Center">
+      <ImageButton.Source>
+        <FontImageSource  FontFamily="MaterialIcons"
+                          Glyph="{mi:Material Icon=FlashOn}"
+                          Color="{StaticResource Primary}"
+                          Size="24"/>
+      </ImageButton.Source>
+      <ImageButton.Shadow>
+        <Shadow Brush="Black"
+                Offset="1,1"
+                Opacity="0.5"
+                Radius="2"/>
+      </ImageButton.Shadow>
+    </ImageButton>
 
-        <!-- Center: Tabs -->
-        <HorizontalStackLayout Grid.Column="1"
-                HorizontalOptions="Center"
-                Spacing="20"
-                VerticalOptions="Center">
-            <Label Text="关注"
-                    TextColor="#CCFFFFFF"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    VerticalOptions="Center">
-                <Label.Shadow>
-                    <Shadow Brush="Black"
-                            Offset="1,1"
-                            Opacity="0.5"
-                            Radius="2"/>
-                </Label.Shadow>
-            </Label>
-            <VerticalStackLayout Spacing="2">
-                <Label Text="推荐"
-                        TextColor="White"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        HorizontalOptions="Center">
-                    <Label.Shadow>
-                        <Shadow Brush="Black"
-                                Offset="1,1"
-                                Opacity="0.5"
-                                Radius="2"/>
-                    </Label.Shadow>
-                </Label>
-                <BoxView HeightRequest="2"
-                        WidthRequest="20"
-                        Color="White"
-                        HorizontalOptions="Center"/>
-            </VerticalStackLayout>
-        </HorizontalStackLayout>
+    <!-- Center: Tabs -->
+    <HorizontalStackLayout Grid.Column="1"
+                           HorizontalOptions="Center"
+                           Spacing="20"
+                           VerticalOptions="Center">
+      <Label Text="关注"
+             TextColor="#CCFFFFFF"
+             FontSize="18"
+             FontAttributes="Bold"
+             VerticalOptions="Center">
+        <Label.Shadow>
+          <Shadow Brush="Black"
+                  Offset="1,1"
+                  Opacity="0.5"
+                  Radius="2"/>
+        </Label.Shadow>
+      </Label>
+      <VerticalStackLayout Spacing="2">
+        <Label Text="推荐"
+               TextColor="White"
+               FontSize="18"
+               FontAttributes="Bold"
+               HorizontalOptions="Center">
+          <Label.Shadow>
+            <Shadow Brush="Black"
+                    Offset="1,1"
+                    Opacity="0.5"
+                    Radius="2"/>
+          </Label.Shadow>
+        </Label>
+        <BoxView HeightRequest="2"
+                 WidthRequest="20"
+                 Color="White"
+                 HorizontalOptions="Center"/>
+      </VerticalStackLayout>
+    </HorizontalStackLayout>
 
-        <!-- Right: Search -->
-        <ImageButton Grid.Column="2"
-                HeightRequest="24"
-                WidthRequest="24"
-                HorizontalOptions="End"
-                VerticalOptions="Center">
-            <ImageButton.Source>
-                <mi:MaterialIcon Icon="Search"
-                        Color="White"/>
-            </ImageButton.Source>
-            <ImageButton.Shadow>
-                <Shadow Brush="Black"
-                        Offset="1,1"
-                        Opacity="0.5"
-                        Radius="2"/>
-            </ImageButton.Shadow>
-        </ImageButton>
-    </Grid>
+    <!-- Right: Search -->
+    <ImageButton Grid.Column="2"
+                 HeightRequest="24"
+                 WidthRequest="24"
+                 HorizontalOptions="End"
+                 VerticalOptions="Center">
+      <ImageButton.Source>
+        <FontImageSource FontFamily="MaterialIcons"
+                         Size="24"
+                         Color="{StaticResource TextPrimary}"
+                         Glyph="{mi:Material Icon=Search}"/>
+      </ImageButton.Source>
+      <ImageButton.Shadow>
+        <Shadow Brush="Black"
+                Offset="1,1"
+                Opacity="0.5"
+                Radius="2"/>
+      </ImageButton.Shadow>
+    </ImageButton>
+  </Grid>
 </ContentView>

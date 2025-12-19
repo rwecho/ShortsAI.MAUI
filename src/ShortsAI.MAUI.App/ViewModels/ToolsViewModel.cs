@@ -32,9 +32,9 @@ public partial class ToolsViewModel : ObservableObject
 
 public class ToolItem
 {
-    public string Title { get; set; }
-    public string Subtitle { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Subtitle { get; set; } = string.Empty;
     public MaterialIcons Icon { get; set; }
-    public Color IconColor { get; set; }
-    public Color IconBgColor { get; set; }
+    public Color IconColor { get; set; } = Colors.Transparent;
+    public Color IconBgColor { get; set; } = Colors.Transparent;
 }

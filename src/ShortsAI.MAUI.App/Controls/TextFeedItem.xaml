@@ -1,66 +1,66 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ShortsAI.MAUI.App.Controls"
-             xmlns:mi="clr-namespace:MauiIcons.Material;assembly=MauiIcons.Material"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
              x:Class="ShortsAI.MAUI.App.Controls.TextFeedItem"
              BackgroundColor="{StaticResource AppBackground}">
-       <Grid>
-              <!-- Background (can be bound to a color or image) -->
-              <BoxView Color="{StaticResource AppBackground}"/>
+  <Grid>
+    <!-- Background (can be bound to a color or image) -->
+    <BoxView Color="{StaticResource AppBackground}"/>
 
-              <!-- Decorative Background Elements -->
-              <Image Source="{mi:Material Icon=AutoAwesome, Color={StaticResource SurfaceLight}}"
-                     Aspect="AspectFill"
-                     Opacity="0.1"/>
+    <!-- Decorative Background Elements -->
+    <Image mi:MauiIcon.Value="{mi:Material Icon=AutoAwesome, IconColor={StaticResource SurfaceLight}}"
+           Aspect="AspectFill"
+           Opacity="0.1"/>
 
-              <!-- Main Content -->
-              <VerticalStackLayout VerticalOptions="Center"
-                                   HorizontalOptions="Center"
-                                   Spacing="20"
-                                   Padding="40">
+    <!-- Main Content -->
+    <VerticalStackLayout VerticalOptions="Center"
+                         HorizontalOptions="Center"
+                         Spacing="20"
+                         Padding="40">
 
-                     <Label Text="“"
-                            FontSize="60"
-                            TextColor="{StaticResource TextTertiary}"
-                            FontAttributes="Bold"
-                            HorizontalOptions="Start"/>
+      <Label Text="“"
+             FontSize="60"
+             TextColor="{StaticResource TextTertiary}"
+             FontAttributes="Bold"
+             HorizontalOptions="Start"/>
 
-                     <Label Text="{Binding Quote}"
-                            FontSize="24"
-                            TextColor="{StaticResource TextPrimary}"
-                            HorizontalTextAlignment="Center"
-                            LineHeight="1.5"
-                            FontAttributes="Bold"/>
+      <Label Text="{Binding Quote}"
+             FontSize="24"
+             TextColor="{StaticResource TextPrimary}"
+             HorizontalTextAlignment="Center"
+             LineHeight="1.5"
+             FontAttributes="Bold"/>
 
-                     <Label Text="”"
-                            FontSize="60"
-                            TextColor="{StaticResource TextTertiary}"
-                            FontAttributes="Bold"
-                            HorizontalOptions="End"/>
+      <Label Text="”"
+             FontSize="60"
+             TextColor="{StaticResource TextTertiary}"
+             FontAttributes="Bold"
+             HorizontalOptions="End"/>
 
-              </VerticalStackLayout>
+    </VerticalStackLayout>
 
-              <!-- Top Nav Bar -->
-              <controls:TopNavBar VerticalOptions="Start"
-                                  Margin="0,40,0,0"/>
+    <!-- Top Nav Bar -->
+    <controls:TopNavBar VerticalOptions="Start"
+                        Margin="0,40,0,0"/>
 
-              <!-- Interaction Sidebar -->
-              <controls:InteractionSidebar VerticalOptions="End"
-                                           HorizontalOptions="End"
-                                           Margin="0,0,0,10"
-                                           Likes="{Binding Likes}"
-                                           Comments="{Binding Comments}"
-                                           Shares="{Binding Shares}"
-                                           Avatar="{Binding AuthorAvatar}"
-                                           IsLiked="{Binding IsLiked}"
-                                           IsBookmarked="{Binding IsBookmarked}"/>
+    <!-- Interaction Sidebar -->
+    <controls:InteractionSidebar VerticalOptions="End"
+                                 HorizontalOptions="End"
+                                 Margin="0,0,0,10"
+                                 Likes="{Binding Likes}"
+                                 Comments="{Binding Comments}"
+                                 Shares="{Binding Shares}"
+                                 Avatar="{Binding AuthorAvatar}"
+                                 IsLiked="{Binding IsLiked}"
+                                 IsBookmarked="{Binding IsBookmarked}"/>
 
-              <!-- Info Overlay -->
-              <controls:VideoInfoOverlay VerticalOptions="End"
-                                         HorizontalOptions="Start"
-                                         Margin="0,0,0,10"
-                                         AuthorHandle="{Binding AuthorHandle}"
-                                         Description="{Binding Description}"
-                                         MusicName="{Binding MusicName}"/>
-       </Grid>
+    <!-- Info Overlay -->
+    <controls:VideoInfoOverlay VerticalOptions="End"
+                               HorizontalOptions="Start"
+                               Margin="0,0,0,10"
+                               AuthorHandle="{Binding AuthorHandle}"
+                               Description="{Binding Description}"
+                               MusicName="{Binding MusicName}"/>
+  </Grid>
 </ContentView>
